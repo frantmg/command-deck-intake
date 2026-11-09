@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "intake",
+  "displayName": "Command Deck Intake",
+  "version": "0.3.0",
+  "description": "Reads a client email, text message, Fathom or phone call, works out what your team has to do about it, matches that work to the live service catalog, routes it to the right teams, and files it as an inbound communication with suggested tasks for someone to review. Reads a signed SOW and builds the draft project it describes, with every task staged for a person to push.",
+  "author": {
+    "name": "Command Deck"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "command-deck",
+    "onboarding",
+    "intake",
+    "clickup",
+    "healthcare",
+    "fathom",
+    "transcript",
+    "sow",
+    "statement-of-work"
+  ],
+  "mcpServers": "./.mcp.json",
+  "userConfig": {
+    "connector_url": {
+      "type": "string",
+      "title": "MCP connection URL",
+      "description": "From Configuration -> Integrations in Command Deck. It is shown once, when the connection is created, and needs the read and write scopes. Treat it like a password.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

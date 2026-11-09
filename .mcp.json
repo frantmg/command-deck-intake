@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "command-deck": {
+      "type": "http",
+      "url": "${user_config.connector_url}"
+    }
+  }
+}

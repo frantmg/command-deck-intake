@@ -1,0 +1,37 @@
+{
+  "channel": "fathom",
+  "externalThreadId": "fathom:123456789",
+  "occurredAt": "2030-03-12T14:05:00-04:00",
+  "subject": "Sample Clinic — spring planning",
+  "participants": [
+    {
+      "name": "Dr. Alex Sample",
+      "handle": "alex.sample@example.com",
+      "role": "client"
+    },
+    {
+      "name": "Jamie Owner",
+      "handle": "jamie.owner@example.org",
+      "role": "owner"
+    }
+  ],
+  "transcript": "[00:00] Jamie Owner: Thanks for making time. Where do you want to start?\n[00:12] Dr. Alex Sample: The site still looks like the old practice — can we get it rebuilt before the open house?\n[04:38] Dr. Alex Sample: And on the ads — I want to know how many of those actually turned into booked appointments, not just form fills.\n",
+  "summary": "Spring planning call. Website rebuild before the open house, and booking tracking for the fall campaign.",
+  "clientName": "Sample Clinic",
+  "suggestions": [
+    {
+      "title": "Rebuild the practice website on the new brand",
+      "description": "Full rebuild on the new brand. Live before the open house. Hosting migration not discussed — confirm.",
+      "team": "Creative",
+      "confidence": 0.95,
+      "sourceExcerpt": "The site still looks like the old practice — can we get it rebuilt before the open house?"
+    },
+    {
+      "title": "Track booking conversions from the fall campaign",
+      "description": "They want bookings attributed to the fall campaign, not just form fills. No tooling named on the call.",
+      "team": "Technology",
+      "confidence": 0.7,
+      "sourceExcerpt": "I want to know how many of those actually turned into booked appointments"
+    }
+  ]
+}

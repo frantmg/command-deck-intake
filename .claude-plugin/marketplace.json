@@ -1,0 +1,20 @@
+{
+  "name": "command-deck",
+  "owner": {
+    "name": "Command Deck"
+  },
+  "description": "Plugins for the Command Deck onboarding platform.",
+  "plugins": [
+    {
+      "name": "intake",
+      "displayName": "Command Deck Intake",
+      "version": "0.3.0",
+      "description": "Turn a client email, text, Fathom or phone call into a reviewed inbound with suggested tasks, and a signed SOW into a draft project, matched to services and routed to teams.",
+      "author": {
+        "name": "Command Deck"
+      },
+      "source": "./",
+      "defaultEnabled": true
+    }
+  ]
+}

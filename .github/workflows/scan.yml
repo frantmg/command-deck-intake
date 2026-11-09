@@ -1,0 +1,50 @@
+name: Scan for secrets and restricted terms
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secrets (gitleaks, across full history)
+        run: >
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4
+          detect --source /repo --redact --no-banner
+
+      # The term list is a repository secret because it contains the names it
+      # protects. This step prints file names only: Actions logs are public, so
+      # the matching text must never appear in them.
+      - name: Restricted terms (working tree and full history)
+        env:
+          RESTRICTED_TERMS: ${{ secrets.RESTRICTED_TERMS }}
+        run: |
+          if [ -z "$RESTRICTED_TERMS" ]; then
+            if [ "${{ github.event_name }}" = "pull_request" ] && \
+               [ "${{ github.event.pull_request.head.repo.fork }}" = "true" ]; then
+              echo "Term list is unavailable to fork pull requests; a maintainer must review by hand."
+              exit 0
+            fi
+            echo "RESTRICTED_TERMS secret is not set."
+            exit 1
+          fi
+          terms="$(mktemp)"
+          printf '%s\n' "$RESTRICTED_TERMS" | grep -v '^[[:space:]]*$' > "$terms"
+          status=0
+          if git grep -I -i -l -F -f "$terms" -- . ; then
+            echo "Restricted term found in the files listed above."
+            status=1
+          fi
+          if git log --all -p --no-color | grep -a -i -q -F -f "$terms"; then
+            echo "Restricted term found in git history."
+            status=1
+          fi
+          exit "$status"
