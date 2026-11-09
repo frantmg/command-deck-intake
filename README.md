@@ -119,7 +119,24 @@ reference/
   example-payload.json
 scripts/
   file-communication.mjs fallback for when the connector is unavailable
+loader/
+  command-deck/SKILL.md  standalone skill that loads these workflows from GitHub
 ```
+
+## The standalone skill
+
+`loader/command-deck/SKILL.md` is a single-file skill for places where the
+plugin cannot be installed. It fetches the workflow files from this repository
+at one pinned commit, so later changes here cannot alter what it runs.
+
+After changing a workflow, merge it, update the commit hash in the loader (it
+appears twice), and rebuild the uploadable archive:
+
+```bash
+cd loader && rm -f command-deck.skill && zip -r command-deck.skill command-deck
+```
+
+The `.skill` archive is a build output and is not committed.
 
 ## The fallback path
 
