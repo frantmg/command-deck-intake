@@ -17,14 +17,50 @@ record against the client, with the update in its `summary` and **no
 suggestions at all**. `extract-work` has the test; zero items is a normal
 result, and inventing one to restate the update as a task is the failure.
 
+## A Fathom link: forward it, and nothing else
+
+When the input is a Fathom share link (`https://fathom.video/share/...`), the
+whole job is one call to **`forward_communication`**. Command Deck fetches the
+recording's title, date, speakers and full transcript itself and logs it on the
+client's communication log. It carries no suggested tasks and does not go to
+`/inbound`.
+
+So for a Fathom link:
+
+1. **Do not fetch the link or read the transcript.** Do not load the catalog,
+   extract work, match, route or brief. None of the pipeline below runs.
+2. **Find the client with reads only.** Use the client the user named, or
+   `list_clients` (and `list_clickup_folders` to tell the user which folders
+   exist) to turn it into a `clientId`. Ask only if it cannot be settled. If the
+   folder has no client record, stop: it needs setting up in the app first.
+3. **Do not ask for an owner or a time.** The tool takes neither, and the
+   recording carries its own date.
+4. **Call it once:** `forward_communication({ url, clientId })`. This is the only
+   write. Do not follow it with `file_communication` or any other write.
+5. **Report from the response**: that the call was logged, against which
+   client, and that no tasks were suggested. Say nothing the response does not
+   support.
+
+The share link grants access to the recording. Pass it only as `url`, and never
+copy it into a summary, a report or anywhere else.
+
+**If `forward_communication` is not available** (search for it before deciding),
+fall back to the full pipeline below: ask the user for Fathom's "Copy transcript"
+output and file it with `file_communication`, as `read-communication` describes.
+
+**A pasted Fathom transcript, not a link**, goes through the full pipeline below,
+because there is no link to forward.
+
 ## What this is not allowed to do
 
 These rules hold no matter what the user asks for. They are the reason the
 platform trusts anything filed this way.
 
-1. **Everything ends at `/inbound`.** Every route through this plugin finishes
-   as a filed communication with suggested tasks, waiting for a person. There
-   is no other destination.
+1. **Everything ends at `/inbound`, except a forwarded Fathom link.** Every
+   other route through this plugin finishes as a filed communication with
+   suggested tasks, waiting for a person. A Fathom link forwarded with
+   `forward_communication` goes onto the client's log with no suggestions,
+   as described above.
 2. **Nothing filed here is work.** Suggestions land in the review queue and
    stay proposals until a person accepts one in the queue. Never tell the user
    tasks were created.
@@ -32,8 +68,9 @@ platform trusts anything filed this way.
    `set_project_scope` and `create_task` are never called from this skill (only
    `sow` builds a project), and nothing in the connector can reach ClickUp at all. Tasks appear in a client's folder when
    somebody reviews a project summary in the app and presses push.
-4. **The only thing written is the communication.** One filing call, and no
-   other write of any kind: no client records (`create_client`), no team-to-list
+4. **The only thing written is the communication.** One call, either
+   `forward_communication` for a Fathom link or `file_communication` for
+   everything else, and no other write of any kind: no client records (`create_client`), no team-to-list
    mappings (`map_team_lists`), no projects or tasks. If the client is in ClickUp
    but not set up in Command Deck, stop and say it needs setting up in the app.
 5. **A client is its ClickUp folder.** Never invent a client. The platform
@@ -44,6 +81,9 @@ platform trusts anything filed this way.
    later.
 
 ## What it must have before it can be filed
+
+(A Fathom link forwarded with `forward_communication` needs only the link and the
+client. This section is for everything filed with `file_communication`.)
 
 | | |
 | --- | --- |
@@ -171,7 +211,8 @@ Then say four things and stop:
 
 ## Things that go wrong, and what to do
 
-**A Fathom link that will not open.** Do not guess at the contents. Ask for the
+**A Fathom link that will not open** (only when `forward_communication` is
+unavailable; otherwise the link is forwarded, not opened). Do not guess at the contents. Ask for the
 transcript — Fathom's "Copy transcript" — and carry on. See
 `read-communication`.
 

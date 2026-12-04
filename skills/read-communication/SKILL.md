@@ -190,6 +190,11 @@ have to unpick.
 
 ### Getting the transcript out
 
+**A Fathom share link is forwarded, not read.** When `forward_communication` is
+available, the `comms` skill hands the link to it and Command Deck fetches the
+transcript itself, so none of this section applies. It is only for when that tool
+is unavailable, or the user pasted a transcript rather than a link.
+
 1. Try fetching the share URL. A public Fathom share page usually renders the
    transcript and the summary.
 2. If it is login-gated, JavaScript-only, or comes back as a shell with no
