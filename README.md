@@ -120,6 +120,9 @@ reference/
 scripts/
   file-communication.mjs fallback for when the connector is unavailable
   promote-release.sh     publishes main to the release branch the skill reads
+  build-skill.sh         builds dist/deck.skill from the starter
+dist/
+  deck.skill             the file users download and upload to Claude
 loader/
   deck/SKILL.md          the installable starter skill
   instructions.md        what the starter fetches and follows on every run
@@ -145,13 +148,22 @@ take a few minutes to catch up.
 `release` is what every user runs, so protect it on GitHub: only the maintainer
 should be able to push to it, and force pushes should be blocked.
 
-Rebuild and re-upload the skill only when `loader/deck/SKILL.md` itself changes:
+### Changing the starter itself
 
-```bash
-cd loader && rm -f deck.skill && zip -r deck.skill deck
-```
+Users only need a new download when `loader/deck/SKILL.md` changes, which should be
+rare. When it does:
 
-The `.skill` archive is a build output and is not committed.
+1. Raise **Starter version** in `loader/deck/SKILL.md`, and **Latest starter
+   version** in `loader/instructions.md` to the same number.
+2. Run `scripts/build-skill.sh` and commit the new `dist/deck.skill`.
+3. Merge and promote as above.
+
+On their next run, anyone on an older starter is told to download the new one from
+`dist/deck.skill` and upload it in Claude. Their request still goes ahead, because
+the instructions and workflows it fetches are already current. In Claude Code, a
+copy installed directly in `~/.claude/skills/deck/` can be updated in place once the
+user agrees. `promote-release.sh` refuses to promote if the two version numbers
+disagree or `dist/deck.skill` does not match the starter.
 
 ## The fallback path
 

@@ -9,6 +9,18 @@ git fetch --quiet "$remote"
 
 main=$(git rev-parse "$remote/main")
 
+# The starter, the version the instructions announce, and the downloadable
+# skill must agree, or users would be told to update to a file that is wrong.
+stop() { echo "Not promoting: $1" >&2; exit 1; }
+starter_v=$(git show "$main:loader/deck/SKILL.md" | grep -o 'Starter version: [0-9]*' | grep -o '[0-9]*$' || true)
+latest_v=$(git show "$main:loader/instructions.md" | grep -o 'Latest starter version: [0-9]*' | grep -o '[0-9]*$' || true)
+[ -n "$starter_v" ] || stop "loader/deck/SKILL.md on main states no starter version."
+[ "$starter_v" = "$latest_v" ] || stop "starter is version $starter_v but loader/instructions.md says the latest is ${latest_v:-missing}."
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+git show "$main:dist/deck.skill" > "$tmp/deck.skill" 2>/dev/null || stop "dist/deck.skill is missing on main. Run scripts/build-skill.sh and commit it."
+git show "$main:loader/deck/SKILL.md" > "$tmp/SKILL.md"
+unzip -p "$tmp/deck.skill" deck/SKILL.md | cmp -s - "$tmp/SKILL.md" || stop "dist/deck.skill on main is out of date. Run scripts/build-skill.sh and commit it."
+
 if git rev-parse --verify --quiet "$remote/release" >/dev/null; then
   release=$(git rev-parse "$remote/release")
   if [ "$release" = "$main" ]; then

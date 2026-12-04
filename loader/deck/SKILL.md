@@ -9,6 +9,9 @@ This skill is a small starter. Its instructions and workflows live in a public
 GitHub repository and are fetched fresh on every run, so this file never needs
 updating when they change.
 
+**Starter version: 2.** The fetched instructions compare this number with the
+latest one and say what to do if this copy is out of date.
+
 ## 1. Fetch the current instructions first
 
 Before doing anything else with the request, fetch this file:

@@ -12,6 +12,28 @@ this file:
 https://raw.githubusercontent.com/frantmg/command-deck-intake/release/
 ```
 
+## 0. Check the starter version
+
+**Latest starter version: 2.**
+
+The `deck` skill that fetched this file states its own version as "Starter version:
+N". If its number is lower than the latest, or it states no version at all, it is out
+of date. Do not stop: this file and the workflows are already current, so the request
+can go ahead. But once per conversation, start your reply with this notice:
+
+> **A newer version of the deck skill is available.** Download it from
+> https://raw.githubusercontent.com/frantmg/command-deck-intake/release/dist/deck.skill
+> and upload it in Claude under Settings → Capabilities → Skills, replacing the
+> current `deck` skill.
+
+**In Claude Code only**, check where the running skill is installed. If it is a plain
+folder at `~/.claude/skills/deck/` (not under `~/.claude/skills/synced/`, which Claude
+syncs from the user's account and overwrites), add one line offering to update it in
+place. Only if the user says yes, download
+`https://raw.githubusercontent.com/frantmg/command-deck-intake/release/loader/deck/SKILL.md`
+and write it over `~/.claude/skills/deck/SKILL.md`. Change no other file, and never
+touch a synced copy. The update applies from the next run.
+
 ## 1. Pick the workflow
 
 | The user has | Workflow | Files |
