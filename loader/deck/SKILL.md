@@ -1,5 +1,5 @@
 ---
-name: command-deck
+name: deck
 description: File client work into Command Deck. Use this whenever the user pastes or shares a client email, email thread, text messages, Fathom link, call transcript or a described phone call, or says "file this call", "put this in the queue", "what work does this email imply" or "make tasks from this". Also use it for one known job ("add a ticket for X", "the client wants a new logo", "log this task"), for a signed Statement of Work ("set up the project from this SOW", "what does this SOW commit us to"), and for questions about the live service catalog, even if the user never mentions Command Deck.
 ---
 
