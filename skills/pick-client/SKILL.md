@@ -48,6 +48,8 @@ user is not asked to approve anything.
 
 **If no record is tied to that folder**, what happens depends on the workflow:
 
+- **Reporting on a client (`client-report`): stop.** There is nothing in Command
+  Deck to report on yet, so say so. Never create a record to report on.
 - **Logging a communication or a ticket (`comms`, `ticket`): stop.** Logging writes
   the communication and nothing else, so never create a client here. Say the folder
   exists in ClickUp but the client is not set up in Command Deck yet, that someone

@@ -1,6 +1,6 @@
 ---
 name: deck
-description: File client work into Command Deck. Use this whenever the user pastes or shares a client email, email thread, text messages, Fathom link, call transcript or a described phone call, or says "file this call", "put this in the queue", "what work does this email imply" or "make tasks from this". Also use it for one known job ("add a ticket for X", "the client wants a new logo", "log this task"), for a signed Statement of Work ("set up the project from this SOW", "what does this SOW commit us to"), and for questions about the live service catalog, even if the user never mentions Command Deck.
+description: File client work into Command Deck. Use this whenever the user pastes or shares a client email, email thread, text messages, Fathom link, call transcript or a described phone call, or says "file this call", "put this in the queue", "what work does this email imply" or "make tasks from this". Also use it for one known job ("add a ticket for X", "the client wants a new logo", "log this task"), for a signed Statement of Work ("set up the project from this SOW", "what does this SOW commit us to"), for questions about the live service catalog, and for the latest on a client ("what's the latest with this client", "catch me up on this practice", "prep me for a call with them"), even if the user never mentions Command Deck.
 ---
 
 # Command Deck
@@ -9,7 +9,7 @@ This skill is a small starter. Its instructions and workflows live in a public
 GitHub repository and are fetched fresh on every run, so this file never needs
 updating when they change.
 
-**Starter version: 2.** The fetched instructions compare this number with the
+**Starter version: 3.** The fetched instructions compare this number with the
 latest one and say what to do if this copy is out of date.
 
 ## 1. Fetch the current instructions first

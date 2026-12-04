@@ -14,7 +14,7 @@ https://raw.githubusercontent.com/frantmg/command-deck-intake/release/
 
 ## 0. Check the starter version
 
-**Latest starter version: 2.**
+**Latest starter version: 3.**
 
 The `deck` skill that fetched this file states its own version as "Starter version:
 N". If its number is lower than the latest, or it states no version at all, it is out
@@ -42,6 +42,7 @@ touch a synced copy. The update applies from the next run.
 | One known job, with no conversation behind it | `ticket` | `skills/ticket` `skills/pick-client` `skills/service-catalog` `skills/match-services` `skills/route-teams` `skills/extract-work` `skills/creative-brief` `skills/file-communication` `reference/ingest-payload.md` `reference/building-a-project.md` |
 | A signed Statement of Work | `sow` | `skills/sow` `skills/pick-client` `skills/service-catalog` `skills/extract-work` `skills/match-services` `skills/route-teams` `skills/creative-brief` `reference/building-a-project.md` |
 | A question about services, tickets or teams | `catalog` | `commands/catalog.md` `skills/service-catalog` |
+| A request for the latest on a client: updates, communications, tasks, projects | `client-report` | `skills/client-report` `skills/pick-client` |
 
 If it is unclear which one applies, ask the user in one line.
 

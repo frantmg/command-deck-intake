@@ -82,6 +82,7 @@ and revoke it on the same screen if it is ever exposed.
 /intake:ticket    …one piece of work you already know about
 /intake:sow       …attach or paste a signed SOW
 /intake:catalog   …show the live services, tickets and teams
+/intake:client-report  …the latest on a client: updates, calls, tasks, projects
 ```
 
 All three filing skills need a **client** and an **owner**, and ask only when
@@ -100,6 +101,7 @@ skills/
   comms/                 the conversation pipeline, the hard rules, the report
   ticket/                one known job; client + title + description required
   sow/                   a signed SOW → a draft project with staged tasks
+  client-report/         the latest on one client, read-only
   creative-brief/        the fixed format every Creative task is written in
   pick-client/           the ClickUp-folder client picker
   read-communication/    email, SMS, Fathom, phone → one envelope; the dedupe key
