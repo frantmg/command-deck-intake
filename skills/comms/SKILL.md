@@ -19,7 +19,7 @@ result, and inventing one to restate the update as a task is the failure.
 
 ## What this is not allowed to do
 
-Three rules hold no matter what the user asks for. They are the reason the
+These rules hold no matter what the user asks for. They are the reason the
 platform trusts anything filed this way.
 
 1. **Everything ends at `/inbound`.** Every route through this plugin finishes
@@ -32,7 +32,11 @@ platform trusts anything filed this way.
    `set_project_scope` and `create_task` are never called from this skill (only
    `sow` builds a project), and nothing in the connector can reach ClickUp at all. Tasks appear in a client's folder when
    somebody reviews a project summary in the app and presses push.
-4. **A client is its ClickUp folder.** Never invent a client. The platform
+4. **The only thing written is the communication.** One filing call, and no
+   other write of any kind: no client records (`create_client`), no team-to-list
+   mappings (`map_team_lists`), no projects or tasks. If the client is in ClickUp
+   but not set up in Command Deck, stop and say it needs setting up in the app.
+5. **A client is its ClickUp folder.** Never invent a client. The platform
    will accept an unattributed communication and let a person resolve it in the
    queue — **this plugin does not.** Every communication filed from here has a
    verified client on it, because the person who has the conversation in front

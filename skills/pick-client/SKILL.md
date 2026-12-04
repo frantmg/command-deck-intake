@@ -46,14 +46,20 @@ If a record is tied to the chosen folder, use its `clientId` and stop there. Mos
 clients are already held, so this is the usual path, and it changes nothing, so the
 user is not asked to approve anything.
 
-**Only if no record is tied to that folder**, create one:
+**If no record is tied to that folder**, what happens depends on the workflow:
+
+- **Logging a communication or a ticket (`comms`, `ticket`): stop.** Logging writes
+  the communication and nothing else, so never create a client here. Say the folder
+  exists in ClickUp but the client is not set up in Command Deck yet, that someone
+  needs to set it up in the app, and that it can be filed once they have.
+- **Building a project from a signed SOW (`sow`)**, create one:
 
 ```
 create_client({ clickupFolderId })   -> { clientId, name, created }
 ```
 
 This is a write, so the user may be asked to approve it. That happens once per
-client: the first time its folder is used. The same folder twice still updates one
+client: the first time its folder is used for an SOW. The same folder twice still updates one
 record rather than making a second. It **cannot set a name**: the folder's name in
 ClickUp is authoritative, always. It can record the details ClickUp does not know
 (track, EHR, contacts) if you happen to have them, but never invent those to fill

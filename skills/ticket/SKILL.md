@@ -44,15 +44,15 @@ derived from. A dictated ticket carries none of it, so the client here **always
 comes from a ClickUp folder and never from typed text**.
 
 That is not always a question. The procedure is the `pick-client` skill: list
-the folders, resolve the chosen one to a verified `clientId` (from
-`list_clients` when the client is already held, `create_client` only when it is
-not), and where the user already named a practice that matches
+the folders, resolve the chosen one to a verified `clientId` from
+`list_clients`, and where the user already named a practice that matches
 exactly one folder unambiguously, say which one you are using and carry on.
 **Ask** when nothing was named, when several folders match, or when the match
 is close rather than certain — a near-miss is the case this rule exists for,
 because "Sample Clinic" and "Sample Clinic & Wellness Institute" can be two
 practices. A practice with no folder is not a client yet, and that is a stop,
-not something to work around.
+not something to work around. Nor is a folder with no client record in Command
+Deck: say it needs setting up in the app, and file nothing until it is.
 
 ## Then the ordinary three steps
 
@@ -92,24 +92,12 @@ get_client({ clientId })   -> teamLists[], mappingComplete
 ```
 
 If the routed team has no ClickUp list for this client, the person clearing the
-queue will be stopped by it at the moment they accept. That is a setup step,
-not a wall, and it is cheaper to answer now:
-
-```
-list_clickup_lists({ clientId })   -> the folder's lists, with a suggested team for each
-map_team_lists({ clientId, mappings: [{ teamKey, clickupListId }] })
-```
-
-`list_clickup_lists` matches by name first, so this is usually a confirm rather
-than a question. Offer it; do not force it. Filing works either way — the
-mapping is needed at acceptance, not at filing.
-
-Mapping a team to a list is **configuration, not work**: it records where this
-client's Creative tasks would go, and creates nothing. It is the one write here
-that is not a queue row, and it is allowed for that reason.
-
-Note the field shapes differ: `map_team_lists` takes a team **key**, while the
-suggestion's `team` takes the team **name**.
+queue will be stopped by it at the moment they accept. **Do not fix it here.**
+Logging writes the communication and nothing else, so leave the mapping alone
+and say it in the report instead: which team has no list for this client, and
+that someone needs to map it in the app before the suggestion can be accepted.
+Filing works either way, because the mapping is needed at acceptance, not at
+filing.
 
 ## Filing it
 
@@ -121,7 +109,7 @@ externalThreadId: "note:<client-slug>:<short-slug-of-the-ask>:<ISO date>"
 occurredAt:       when the client asked, if known — otherwise now
 subject:          the ask in a few words
 transcript:       the note as given, verbatim
-clientId:         from pick-client (list_clients, or create_client)
+clientId:         from pick-client (list_clients)
 suggestions:      [ the single suggestion ]
 ```
 
