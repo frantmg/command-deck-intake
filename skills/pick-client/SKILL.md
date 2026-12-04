@@ -36,18 +36,31 @@ That is deliberate — whether we hold a row is our business, not the user's.
 
 ## Turning a folder into a client id
 
+**Look it up first, with a read:**
+
+```
+list_clients                         -> the client records already held, each with its ClickUp folder
+```
+
+If a record is tied to the chosen folder, use its `clientId` and stop there. Most
+clients are already held, so this is the usual path, and it changes nothing, so the
+user is not asked to approve anything.
+
+**Only if no record is tied to that folder**, create one:
+
 ```
 create_client({ clickupFolderId })   -> { clientId, name, created }
 ```
 
-Despite the name it resolves as often as it creates: the same folder twice
-updates one record rather than making a second. It **cannot set a name** — the
-folder's name in ClickUp is authoritative, always. It can record the details
-ClickUp does not know (track, EHR, contacts) if you happen to have them, but
-never invent those to fill the call.
+This is a write, so the user may be asked to approve it. That happens once per
+client: the first time its folder is used. The same folder twice still updates one
+record rather than making a second. It **cannot set a name**: the folder's name in
+ClickUp is authoritative, always. It can record the details ClickUp does not know
+(track, EHR, contacts) if you happen to have them, but never invent those to fill
+the call. Neither call touches ClickUp.
 
-Pass the `clientId` it returns. That is a verified attribution rather than a
-hint, which is the whole point of having asked.
+Pass the `clientId` you got. That is a verified attribution rather than a hint,
+which is the whole point of having asked.
 
 ## Do not work around it
 

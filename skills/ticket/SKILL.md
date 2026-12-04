@@ -44,8 +44,9 @@ derived from. A dictated ticket carries none of it, so the client here **always
 comes from a ClickUp folder and never from typed text**.
 
 That is not always a question. The procedure is the `pick-client` skill: list
-the folders, resolve the chosen one to a verified `clientId` with
-`create_client`, and where the user already named a practice that matches
+the folders, resolve the chosen one to a verified `clientId` (from
+`list_clients` when the client is already held, `create_client` only when it is
+not), and where the user already named a practice that matches
 exactly one folder unambiguously, say which one you are using and carry on.
 **Ask** when nothing was named, when several folders match, or when the match
 is close rather than certain — a near-miss is the case this rule exists for,
@@ -120,7 +121,7 @@ externalThreadId: "note:<client-slug>:<short-slug-of-the-ask>:<ISO date>"
 occurredAt:       when the client asked, if known — otherwise now
 subject:          the ask in a few words
 transcript:       the note as given, verbatim
-clientId:         from create_client
+clientId:         from pick-client (list_clients, or create_client)
 suggestions:      [ the single suggestion ]
 ```
 
