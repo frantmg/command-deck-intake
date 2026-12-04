@@ -18,21 +18,40 @@ https://raw.githubusercontent.com/frantmg/command-deck-intake/release/
 
 The `deck` skill that fetched this file states its own version as "Starter version:
 N". If its number is lower than the latest, or it states no version at all, it is out
-of date. Do not stop: this file and the workflows are already current, so the request
-can go ahead. But once per conversation, start your reply with this notice:
+of date.
 
-> **A newer version of the deck skill is available.** Download it from
-> https://raw.githubusercontent.com/frantmg/command-deck-intake/release/dist/deck.skill
-> and upload it in Claude under Settings → Capabilities → Skills, replacing the
-> current `deck` skill.
+**If it is out of date, update first, then do the request.** Before any other step,
+and before calling any Command Deck tool, reply with only this and wait:
 
-**In Claude Code only**, check where the running skill is installed. If it is a plain
-folder at `~/.claude/skills/deck/` (not under `~/.claude/skills/synced/`, which Claude
-syncs from the user's account and overwrites), add one line offering to update it in
+> **Your deck skill needs an update before I continue.**
+>
+> 1. Download the new version:
+>    https://raw.githubusercontent.com/frantmg/command-deck-intake/release/dist/deck.skill
+> 2. In Claude, open **Settings → Capabilities → Skills** and upload it, replacing
+>    the current `deck` skill.
+> 3. Reply **done** and I'll carry on with your request. Reply **skip** to carry on
+>    without updating.
+
+When the user replies **done** or **skip**, or anything that means either, carry on
+with their original request from step 1 below, in this same conversation. Do not ask
+them to repeat it.
+
+- **Ask once per conversation.** An uploaded skill normally takes effect in new
+  conversations, so this one will still show the old version number after the user
+  updates. Once they have answered, do not check or ask again here.
+- **Never refuse the request over the version.** "Skip" always works, because this
+  file and the workflows are already current. The update only refreshes the installed
+  file, such as the description Claude uses to recognise requests.
+- After **done**, add one line at the end of your reply: the new version applies to
+  new conversations.
+
+**In Claude Code only**, check where the running skill is installed first. If it is a
+plain folder at `~/.claude/skills/deck/` (not under `~/.claude/skills/synced/`, which
+Claude syncs from the user's account and overwrites), offer instead to update it in
 place. Only if the user says yes, download
 `https://raw.githubusercontent.com/frantmg/command-deck-intake/release/loader/deck/SKILL.md`
-and write it over `~/.claude/skills/deck/SKILL.md`. Change no other file, and never
-touch a synced copy. The update applies from the next run.
+and write it over `~/.claude/skills/deck/SKILL.md`, changing no other file and never
+touching a synced copy. Then carry on with the request.
 
 ## 1. Pick the workflow
 

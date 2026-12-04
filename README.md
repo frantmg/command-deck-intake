@@ -160,9 +160,10 @@ rare. When it does:
 2. Run `scripts/build-skill.sh` and commit the new `dist/deck.skill`.
 3. Merge and promote as above.
 
-On their next run, anyone on an older starter is told to download the new one from
-`dist/deck.skill` and upload it in Claude. Their request still goes ahead, because
-the instructions and workflows it fetches are already current. In Claude Code, a
+On their next run, anyone on an older starter is asked to update first: Claude
+pauses, links `dist/deck.skill` and the upload steps, and carries on with the request
+once they reply "done", or "skip" to go ahead without updating. It asks once per
+conversation, and never refuses the request over the version. In Claude Code, a
 copy installed directly in `~/.claude/skills/deck/` can be updated in place once the
 user agrees. `promote-release.sh` refuses to promote if the two version numbers
 disagree or `dist/deck.skill` does not match the starter.
