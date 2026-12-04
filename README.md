@@ -119,18 +119,33 @@ reference/
   example-payload.json
 scripts/
   file-communication.mjs fallback for when the connector is unavailable
+  promote-release.sh     publishes main to the release branch the skill reads
 loader/
-  deck/SKILL.md          standalone skill that loads these workflows from GitHub
+  deck/SKILL.md          the installable starter skill
+  instructions.md        what the starter fetches and follows on every run
 ```
 
 ## The standalone skill
 
-`loader/deck/SKILL.md` is a single-file skill for places where the
-plugin cannot be installed. It fetches the workflow files from this repository
-at one pinned commit, so later changes here cannot alter what it runs.
+`deck` is a single-file skill for places where the plugin cannot be installed.
+`loader/deck/SKILL.md` is only a starter: on every run it fetches
+`loader/instructions.md` from the `release` branch, which picks the workflow and
+fetches its files from the same branch. Users install it once and never need to
+reinstall it when the workflows change.
 
-After changing a workflow, merge it, update the commit hash in the loader (it
-appears twice), and rebuild the uploadable archive:
+To ship a change to users:
+
+1. Merge it into `main`.
+2. Run `scripts/promote-release.sh`. It shows what will go out, asks before
+   pushing, and only ever fast-forwards `release` to `main`.
+
+Every installed skill picks it up on its next run. GitHub's raw file cache can
+take a few minutes to catch up.
+
+`release` is what every user runs, so protect it on GitHub: only the maintainer
+should be able to push to it, and force pushes should be blocked.
+
+Rebuild and re-upload the skill only when `loader/deck/SKILL.md` itself changes:
 
 ```bash
 cd loader && rm -f deck.skill && zip -r deck.skill deck
