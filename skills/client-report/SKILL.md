@@ -218,23 +218,39 @@ Writing rules:
 
 ### The HTML page
 
-`reference/client-report.html` is a finished template. It draws everything,
-the tiles, progress bars, due date timeline, tasks by team, communications per
-week, suggestion split, paid media donut and the timelines, from one `REPORT`
-object at the top of its script.
+`reference/client-report.html` is a **starting point, not a form to fill in**.
+It draws tiles, progress bars, a due date timeline, tasks by team,
+communications per week, the suggestion split, a paid media donut and two
+timelines from one `REPORT` object at the top of its script, with invented
+sample values. For a typical client, filling in `REPORT` is enough.
 
-- **Fill in `REPORT` and change nothing else.** Same fields, same date format
-  (`YYYY-MM-DD`), with what the tools returned. The layout, colours and charts
-  must look the same for every client, so do not restyle it, add sections or
-  pull in libraries. The sample values in it are invented: replace every one.
-- **`null` for anything missing,** never a guess. Set `paidMedia` to `null`
-  when `get_paid_media` is not available or returned nothing; the page then
-  leaves that part out on its own.
+**Use your judgement on the structure.** Shape the page around what this
+client's data actually says, not around the template's sections:
+
+- Add a chart or diagram when the data has a story the template does not tell:
+  a health trend across projects, a dependency between projects, a funnel from
+  communications to accepted work, a spend trend, a team that carries most of
+  the overdue work. Prefer a picture to a paragraph wherever one fits.
+- Drop, merge or reorder sections that do not earn their place for this
+  client. Lead with what matters most, as the written reply does.
+- Change the layout if a different one reads better, for example one client
+  with twenty projects needs a different projects view from a client with two.
+
+What stays the same, whatever the structure:
+
+- **The look:** the template's colours, cards, type and light and dark modes,
+  so every report feels like the same product.
+- **Self-contained:** inline SVG, HTML and CSS, with no external scripts,
+  fonts, images or requests. It must open offline and send nothing anywhere.
+- **Only the tools' data:** every figure, date and name comes from what the
+  tools returned. `null` or "not recorded" for anything missing, never a guess,
+  and no chart that implies data you do not have. Set `paidMedia` to `null`
+  when `get_paid_media` is not available or returned nothing.
 - `glance` and `attention` are the same bullets as the written reply, word for
   word. `missing` is the closing line about what is missing.
-- Text from communications and updates goes in as plain strings. The template
-  writes it as text, never as HTML, so a subject line cannot change the page.
-  Keep that: do not switch it to `innerHTML`.
+- **Client text stays text.** Subjects, summaries and updates go onto the page
+  with `textContent` or the template's helpers, never `innerHTML`, so a subject
+  line cannot change the page. Keep this in anything you add.
 - Keep patient details out of the page exactly as out of the reply.
 
 **Where the report goes.** Only into this conversation: the reply and its

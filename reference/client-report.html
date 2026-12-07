@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Client report</title>
 <!--
-  Client report template for the client-report workflow.
-  Fill in REPORT below with what the Command Deck tools returned, and change
-  nothing else. Everything on the page is drawn from REPORT, so the layout,
-  colours and charts stay the same for every client. The sample data is
-  invented. No external scripts, fonts or images: the page works offline.
+  Client report starting point for the client-report workflow.
+  Everything on the page is drawn from REPORT below, so for a typical client
+  filling it in is enough. Add, drop or rearrange sections and charts when the
+  data calls for it; keep the look, keep it self-contained (no external
+  scripts, fonts, images or requests) and keep client text out of innerHTML.
+  The sample data is invented.
 -->
 <style>
   :root {
@@ -142,7 +143,7 @@ const REPORT = {
   },
   missing: "Nothing missing."
 };
-/* ===== Nothing below needs changing. ===== */
+/* ===== Rendering. Extend or rearrange as the data calls for; reuse $() and s(), which write text safely. ===== */
 
 (function () {
   const $ = (tag, attrs, ...kids) => {
