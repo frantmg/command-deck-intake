@@ -20,6 +20,12 @@ The reads it uses: `list_clients`, `list_clickup_folders`, `get_client_report`,
 and, if that is unavailable, `get_client`, `list_projects`, `get_project`,
 `list_tasks` and `list_communications`.
 
+**Only Command Deck tools.** Never call another connector for this report, even if
+the user asks for a "full" report: not the ClickUp connector (its task table
+duplicates the open tasks `get_client_report` already returns, read from the same
+ClickUp folder), and not email, Drive or calendar tools. The reply is the report
+below and nothing else.
+
 ## 1. Find the client
 
 Use the `pick-client` skill's procedure, reads only: match the name the user gave
