@@ -41,6 +41,21 @@ get_paid_media({ clientName or clientId, start, end })      // always: see below
   Command Deck tools for it before deciding it is not there: connector tools are
   often loaded only when searched for. If it takes only a `clientId`, call it
   right after, with the id `get_client_report` returned.
+- **Client not linked to the paid media dashboard?** Do not stop there. Use
+  whatever the tool offers to see the dashboard's clients (a list, a search, or
+  the candidates it names in its answer) and match by name:
+  - **Exactly one clear match**, where the dashboard name is the distinctive part
+    of the Command Deck name ("Harbor" for "Harbor Plastic Surgery") and no other
+    dashboard client could fit: pull its figures straight away, without asking,
+    and label them **"matched by name, not linked yet"** in the reply and the
+    page. Add "Link the paid media account in Command Deck" to Needs attention.
+  - **Several candidates, or only a loose match** (a shared word such as
+    "Dental" or "Wellness", a different city): pull nothing. Name the candidates
+    and ask which one, in one line at the end.
+  - **No candidate:** paid media is not available, because the client is not
+    linked.
+  If the tool cannot take a dashboard client at all, only a linked Command Deck
+  client, say so in the not-available reason instead of matching.
 - **Paid media is never left out silently.** With figures, they go in the reply
   and the page (step 4 and step 7). Without figures, both say
   "Paid media: not available" and why, in a few words: the tool is not
@@ -105,7 +120,8 @@ Every report comes in two forms, built from the same data:
 <one line per commitment: item - delivered / on track (due date) / late (N days) / not started / no task found>
 
 **Paid media (<period>):** <total spend> · Meta <spend>, <leads> leads, CPL <cpl> · Google <spend>, <leads> leads, CPL <cpl>
-(or "**Paid media:** not available - <reason>". Leave out a platform the client has no account on.)
+(add "matched by name, not linked yet" when it was. Or "**Paid media:** not available - <reason>".
+Leave out a platform the client has no account on.)
 
 ## At a glance
 3 bullets at most: what moved, what is stuck, what is next.
@@ -117,6 +133,10 @@ Full detail - projects, tasks by team, communications, paid media - in the page.
 ```
 
 Do not repeat the page's tables in the reply, and do not draw a text diagram.
+
+**Build the page whenever there is anything to show**, and paid media figures
+count, even when Command Deck holds nothing else for the client. Skip it only
+when every source came back empty, and then say so in one line.
 
 **If you cannot make an artifact** (some clients cannot show one), write the
 same reply and then add, in plain markdown: a projects table (project, status,
@@ -150,8 +170,8 @@ Too long: "2 overdue Creative tasks on Spring campaign: <task title>
 What counts: no contact in over 30 days, late commitments from the last contact,
 overdue tasks, projects on hold or at risk, active projects with no update in 14
 days, suggestions waiting for review, teams with no ClickUp list, review lines in
-the response, paid media with spend but no leads, and paid media accounts with an
-unconfirmed match.
+the response, paid media with spend but no leads, paid media accounts with an
+unconfirmed match, and paid media matched by name but not linked.
 
 ## 6. Writing rules
 
@@ -186,7 +206,8 @@ What stays the same, whatever the structure:
 - **Self-contained:** inline SVG, HTML and CSS, with no external scripts, fonts,
   images or requests. It must open offline and send nothing anywhere.
 - **Paid media, always.** Keep the paid media section and the paid media spend
-  tile whatever else you rearrange. Without figures, set `paidMedia` to `null`
+  tile whatever else you rearrange. Set `paidMedia.matchedByName` to `true` when
+  the figures came from a name match; the page labels them. Without figures, set `paidMedia` to `null`
   and `paidMediaNote` to the reason; the page then shows a "not available" card
   in its place. Never drop it.
 - **Only the tools' data.** `null` or "not recorded" for anything missing, never

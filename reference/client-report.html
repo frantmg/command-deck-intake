@@ -160,7 +160,8 @@ const REPORT = {
     meta: { spend: 4100, leads: 210, cpl: 19.52, ctr: 0.0268 },
     google: { spend: 8300, leads: 34, cpl: 244.12, ctr: 0.0696 },
     callrailCalls: 57,
-    matchUnconfirmed: true
+    matchUnconfirmed: true,
+    matchedByName: false   // true when the client is not linked and the figures came from a name match
   },
   missing: "Nothing missing."
 };
@@ -370,6 +371,7 @@ const REPORT = {
               $("td", { class: "num" }, money(d.cpl, pm.currency)), $("td", { class: "num" }, pct(d.ctr)))))),
           $("div", { class: "legend" },
             pm.callrailCalls != null ? $("span", {}, pm.callrailCalls + " CallRail calls (not counted as leads)") : null,
+            pm.matchedByName ? $("span", { class: "flag" }, "Matched by name, not linked yet: link the paid media account in Command Deck") : null,
             pm.matchUnconfirmed ? $("span", { class: "flag" }, "Match unconfirmed: an account is linked with less than high confidence") : null)))));
   }
 
