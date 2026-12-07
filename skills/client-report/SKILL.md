@@ -18,7 +18,8 @@ and let a person do it. A report that changed something is not a report.
 
 The reads it uses: `list_clients`, `list_clickup_folders`, `get_client_report`,
 and, if that is unavailable, `get_client`, `list_projects`, `get_project`,
-`list_tasks` and `list_communications`.
+`list_tasks` and `list_communications`. For paid advertising figures it also
+uses `get_paid_media`, when Command Deck offers it.
 
 **Only Command Deck tools.** Never call another connector for this report, even if
 the user asks for a "full" report: not the ClickUp connector (its task table
@@ -60,6 +61,21 @@ the same picture from these:
 Call `get_project` for at most ten open projects, most recently active first, and
 say in the report if there were more.
 
+**Paid media, when the tool exists.** Search for `get_paid_media`. If Command
+Deck offers it, call it once for the same window:
+
+```
+get_paid_media({ clientId, start, end })   -> total spend, and Meta and Google
+                                              spend, leads, CPL and CTR, plus
+                                              CallRail calls and match confidence
+```
+
+If the tool is not there, the client is not linked to the paid media dashboard,
+or the call fails or comes back unavailable, leave paid media out of the report
+and the diagram, and say so only in the closing line about what is missing.
+Never get these figures any other way: no browser, no dashboard page, no direct
+API call.
+
 **Do not open transcripts.** `get_communication` returns a full transcript, which
 is client content and may hold patient details. Use the subjects, summaries and
 counts that the list calls return. Open one only if the user asks about that
@@ -84,6 +100,8 @@ rather than printing an empty heading, but always keep **At a glance**.
 # <Client name> - latest as of <today's date>
 <one line: retainers, number of active projects, period covered>
 
+<the snapshot diagram - see "The snapshot diagram" below>
+
 ## At a glance
 3 to 5 bullets: what moved, what is stuck, what is coming up next.
 
@@ -94,6 +112,7 @@ rather than printing an empty heading, but always keep **At a glance**.
 - communications whose suggested tasks are still waiting for review
 - teams with no ClickUp list for this client (mapping incomplete)
 - anything the response lists as a review line
+- paid media accounts matched with less than high confidence ("match unconfirmed")
 
 ## Projects
 | Project | Status | Health | Progress | Due | Last update |
@@ -102,6 +121,12 @@ Then for each active project:
 - Latest update: <date>, <author>: <one line>
 - Open tasks: grouped by team, overdue first, at most 5 per team, then "and N more"
 - Next due: <task> on <date>
+
+## Paid media
+| Platform | Spend | Leads | CPL | CTR |
+Meta and Google, then a Total spend line (Meta + Google only), then CallRail
+calls on their own line - calls are never added to leads. Only when
+`get_paid_media` returned figures.
 
 ## Recent communications
 | Date | Channel | Subject | Summary | Suggestions |
@@ -113,6 +138,52 @@ Notes about the client, newest first, with date and author.
 ## Retainers
 What the client pays for on an ongoing basis, and which projects sit in each.
 ```
+
+### The snapshot diagram
+
+Right under the header line, draw one plain-text diagram in a code block, so the
+state of the client reads at a glance before any prose. Plain text inside a code
+block renders the same in every chat, so do not use Mermaid, images or an
+artifact. Build it only from what the tools returned, like the rest of the report:
+
+```
+┌─ Sample Clinic ─────────────────────────────── as of 3 Dec 2026 ─┐
+│  Projects  4 active · 1 on hold      Tasks  23 open · 3 overdue  │
+│  Comms     6 in 30 days              Review 2 waiting            │
+│  Latest    2 Dec · email · Launch date moved to next week        │
+├──────────────────────────────────────────────────────────────────┤
+│  Website rebuild     ████████░░  80%  on track     due 15 Jan    │
+│  Fall paid campaign  █████░░░░░  50%  at risk      due 20 Dec    │
+│  Intake form to CRM  ██░░░░░░░░  20%  on track     due 31 Jan    │
+│  Brand refresh       ░░░░░░░░░░   0%  on hold      not recorded  │
+├──────────────────────────────────────────────────────────────────┤
+│  Paid media (last 30 days)                                       │
+│  Total $12,400 · Meta $4,100 · 210 leads · CPL $19.52            │
+│  Google $8,300 · 34 leads · CPL $244.12 · match unconfirmed      │
+├──────────────────────────────────────────────────────────────────┤
+│  ! 3 overdue · 1 project with no update in 14 days               │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+- **Top block:** counts - active and on-hold projects, open and overdue tasks,
+  communications in the period, suggestions waiting for review - then a
+  **Latest** line for the newest communication: its date, channel and a short
+  subject. Leave Latest out when there is no communication in the period.
+- **Middle block:** one line per project that is not completed, most urgent
+  first, at most ten. The bar has ten cells, one `█` per 10% of progress, the
+  rest `░`. Then the progress, the health or status as the tools give it, and
+  the due date. Shorten a long project name to fit; the Projects table below
+  has it in full.
+- **Paid media block:** only when `get_paid_media` returned figures for this
+  client. Total spend (Meta + Google), then one line per platform with spend,
+  leads and CPL, and `match unconfirmed` when the response flags it. Use the
+  numbers exactly as returned, rounded only for display. With no figures, leave
+  the whole block out, with no placeholder.
+- **Bottom line:** the Needs attention items as counts, starting with `!`. Leave
+  the line out when there is nothing to flag.
+- A field the tools did not return is `not recorded` or `—`, never a guess. A
+  client with no open projects gets the top block only.
+- Keep it under about 70 characters wide, so it does not wrap in a chat window.
 
 Writing rules:
 
