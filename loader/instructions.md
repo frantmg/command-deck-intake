@@ -61,7 +61,7 @@ touching a synced copy. Then carry on with the request.
 | One known job, with no conversation behind it | `ticket` | `skills/ticket` `skills/pick-client` `skills/service-catalog` `skills/match-services` `skills/route-teams` `skills/extract-work` `skills/creative-brief` `skills/file-communication` `reference/ingest-payload.md` `reference/building-a-project.md` |
 | A signed Statement of Work | `sow` | `skills/sow` `skills/pick-client` `skills/service-catalog` `skills/extract-work` `skills/match-services` `skills/route-teams` `skills/creative-brief` `reference/building-a-project.md` |
 | A question about services, tickets or teams | `catalog` | `commands/catalog.md` `skills/service-catalog` |
-| A request for the latest on a client: updates, communications, tasks, projects | `client-report` | `skills/client-report` `skills/pick-client` `reference/client-report.html` |
+| A request for the latest on a client: updates, communications, tasks, projects | `client-report` | `skills/client-report` `reference/client-report.html` |
 
 If it is unclear which one applies, ask the user in one line.
 
