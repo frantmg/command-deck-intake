@@ -150,7 +150,9 @@ const REPORT = {
     { date: "2026-11-30", author: "Jamie Owner", text: "Client prefers email over calls for approvals." },
     { date: "2026-11-15", author: "Alex Planner", text: "New office manager is the day-to-day contact." }
   ],
-  // null when get_paid_media is not available or returned nothing for this client
+  // Always keep paid media. Without figures: paidMedia = null and paidMediaNote = the reason,
+  // e.g. "the client is not linked to the paid media dashboard".
+  paidMediaNote: null,
   paidMedia: {
     range: { start: "2026-11-04", end: "2026-12-03" },
     currency: "USD",
@@ -215,7 +217,7 @@ const REPORT = {
     ["Communications", c.communications], ["Waiting for review", c.reviewWaiting, c.reviewWaiting > 0 ? "warn" : ""]
   ];
   if (R.lastContact) kpis.splice(4, 0, ["Days since contact", R.lastContact.daysAgo, R.lastContact.daysAgo > 30 ? "bad" : ""]);
-  if (R.paidMedia) kpis.push(["Paid media spend", money(R.paidMedia.totalSpend, R.paidMedia.currency)]);
+  kpis.push(["Paid media spend", R.paidMedia ? money(R.paidMedia.totalSpend, R.paidMedia.currency) : "—"]);
   const grid = $("div", { class: "grid" });
   grid.append($("div", { class: "c12 kpis" }, kpis.filter(k => k[1] != null).map(([l, v, cls]) =>
     $("div", { class: "kpi " + (cls || "") }, $("div", { class: "v" }, v), $("div", { class: "l" }, l)))));
@@ -370,6 +372,9 @@ const REPORT = {
             pm.callrailCalls != null ? $("span", {}, pm.callrailCalls + " CallRail calls (not counted as leads)") : null,
             pm.matchUnconfirmed ? $("span", { class: "flag" }, "Match unconfirmed: an account is linked with less than high confidence") : null)))));
   }
+
+  if (!pm) grid.append($("section", { class: "card c12" }, $("h2", {}, "Paid media"),
+    $("div", { class: "empty" }, "Not available" + (R.paidMediaNote ? ": " + R.paidMediaNote : "") + ".")));
 
   // Client updates + retainers
   if ((R.updates || []).length) grid.append($("section", { class: "card c6" }, $("h2", {}, "Client updates"),

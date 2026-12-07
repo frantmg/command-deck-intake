@@ -28,7 +28,7 @@ Send these **together, in one turn**, not one after the other:
 
 ```
 get_client_report({ clientName: "<the name the user gave>", communicationDays: 365 })
-get_paid_media({ clientName or clientId, start, end })      // only if Command Deck offers it
+get_paid_media({ clientName or clientId, start, end })      // always: see below
 ```
 
 - `get_client_report` takes the name directly, so do not look the client up
@@ -37,10 +37,16 @@ get_paid_media({ clientName or clientId, start, end })      // only if Command D
   that name yet, and stop. Never create one.
 - `communicationDays: 365` makes sure the **last communication** is there even
   when it is months old. The report's own window is still 30 days (step 2).
-- If `get_paid_media` takes only a `clientId`, call it right after, with the id
-  `get_client_report` returned. If it is not offered, the client is not linked,
-  or it fails, leave paid media out and mention it only in the closing line.
-  Never get these figures another way: no browser, no dashboard, no direct API.
+- **Always call `get_paid_media`.** If it is not in your tool list, search the
+  Command Deck tools for it before deciding it is not there: connector tools are
+  often loaded only when searched for. If it takes only a `clientId`, call it
+  right after, with the id `get_client_report` returned.
+- **Paid media is never left out silently.** With figures, they go in the reply
+  and the page (step 4 and step 7). Without figures, both say
+  "Paid media: not available" and why, in a few words: the tool is not
+  offered, the client is not linked to the dashboard, the call failed, or it
+  returned nothing. Never get these figures another way: no browser, no
+  dashboard, no direct API.
 
 **Nothing else.** Do not call `list_clients`, `get_client`, `list_projects`,
 `get_project`, `list_tasks` or `list_communications` when `get_client_report`
@@ -97,6 +103,9 @@ Every report comes in two forms, built from the same data:
 
 **Last contact:** <date> (<N> days ago), <channel> with <who>: <one-line summary>.
 <one line per commitment: item - delivered / on track (due date) / late (N days) / not started / no task found>
+
+**Paid media (<period>):** <total spend> · Meta <spend>, <leads> leads, CPL <cpl> · Google <spend>, <leads> leads, CPL <cpl>
+(or "**Paid media:** not available - <reason>". Leave out a platform the client has no account on.)
 
 ## At a glance
 3 bullets at most: what moved, what is stuck, what is next.
@@ -176,9 +185,13 @@ What stays the same, whatever the structure:
 - **The look:** the template's colours, cards, type and light and dark modes.
 - **Self-contained:** inline SVG, HTML and CSS, with no external scripts, fonts,
   images or requests. It must open offline and send nothing anywhere.
+- **Paid media, always.** Keep the paid media section and the paid media spend
+  tile whatever else you rearrange. Without figures, set `paidMedia` to `null`
+  and `paidMediaNote` to the reason; the page then shows a "not available" card
+  in its place. Never drop it.
 - **Only the tools' data.** `null` or "not recorded" for anything missing, never
-  a guess, and no chart that implies data you do not have. `paidMedia` is `null`
-  without figures, and `lastContact` is `null` when there is no communication.
+  a guess, and no chart that implies data you do not have. `lastContact` is
+  `null` when there is no communication.
 - `attention` uses the same short lines as the reply. Put the longer detail for an
   item (task titles, people, dates) in its `detail` field: the page shows it when
   the item is opened.
