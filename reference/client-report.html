@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client report</title>
+<!--
+  Client report template for the client-report workflow.
+  Fill in REPORT below with what the Command Deck tools returned, and change
+  nothing else. Everything on the page is drawn from REPORT, so the layout,
+  colours and charts stay the same for every client. The sample data is
+  invented. No external scripts, fonts or images: the page works offline.
+-->
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d2433; --muted: #6b7385; --line: #e3e6ec;
+    --track: #edf0f4; --accent: #3b5bdb;
+    --good: #2f9e44; --warn: #e8890c; --bad: #e03131; --hold: #868e96;
+    --s1: #3b5bdb; --s2: #12b886; --s3: #f59f00; --s4: #ae3ec9; --s5: #868e96;
+    --meta: #3b5bdb; --google: #12b886;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1b1f29; --ink: #e8ebf2; --muted: #9aa3b5; --line: #2b3140;
+      --track: #262c39; --accent: #748ffc;
+      --good: #51cf66; --warn: #ffa94d; --bad: #ff6b6b; --hold: #adb5bd;
+      --s1: #748ffc; --s2: #38d9a9; --s3: #ffd43b; --s4: #da77f2; --s5: #adb5bd;
+      --meta: #748ffc; --google: #38d9a9;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .sub { color: var(--muted); margin-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--track); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .c12 { grid-column: span 12; } .c8 { grid-column: span 8; } .c6 { grid-column: span 6; } .c4 { grid-column: span 4; }
+  @media (max-width: 820px) { .c8, .c6, .c4 { grid-column: span 12; } }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi .v { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; }
+  .kpi .l { color: var(--muted); font-size: 12px; }
+  .kpi.bad .v { color: var(--bad); } .kpi.warn .v { color: var(--warn); }
+  ul.glance { margin: 0; padding-left: 18px; } ul.glance li { margin: 4px 0; }
+  .att { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-top: 1px solid var(--line); }
+  .att:first-of-type { border-top: 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex: none; }
+  .proj { display: grid; grid-template-columns: minmax(120px, 1.4fr) 2fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .proj:first-of-type { border-top: 0; }
+  .proj .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj .u { grid-column: 1 / -1; color: var(--muted); font-size: 12px; margin-top: -4px; }
+  .bar { height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 999px; }
+  .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .due { color: var(--muted); font-size: 12px; white-space: nowrap; text-align: right; min-width: 74px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tl { position: relative; padding-left: 18px; }
+  .tl::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .tl div { position: relative; margin: 0 0 12px; }
+  .tl div::before { content: ""; position: absolute; left: -18px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .tl b { font-weight: 600; } .tl small { color: var(--muted); display: block; }
+  .pm { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: center; }
+  @media (max-width: 560px) { .pm { grid-template-columns: 1fr; } }
+  .flag { color: var(--warn); font-size: 12px; font-weight: 600; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  .empty { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ===== Fill this in. Dates are YYYY-MM-DD. Use null for anything the tools did not return. ===== */
+const REPORT = {
+  client: "Sample Clinic",
+  asOf: "2026-12-03",
+  period: { start: "2026-11-04", end: "2026-12-03" },
+  retainers: [
+    { name: "Marketing retainer", projects: ["Fall paid campaign", "Monthly newsletter"] },
+    { name: "Web care plan", projects: ["Website rebuild"] }
+  ],
+  counts: { activeProjects: 4, onHold: 1, openTasks: 23, overdueTasks: 3, communications: 6, reviewWaiting: 2 },
+  glance: [
+    "Website rebuild reached 80% and is on track for 15 Jan 2027.",
+    "Fall paid campaign is at risk: 2 creative tasks are overdue.",
+    "The client moved the campaign launch to next week (email, 2 Dec 2026)."
+  ],
+  attention: [
+    { level: "high", text: "2 overdue tasks on Fall paid campaign (Creative, due 28 Nov 2026)" },
+    { level: "high", text: "1 overdue task on Intake form to CRM (Technology, due 1 Dec 2026)" },
+    { level: "medium", text: "Brand refresh has had no update since 12 Nov 2026" },
+    { level: "medium", text: "2 suggested tasks are waiting for review at /inbound" }
+  ],
+  projects: [
+    { name: "Website rebuild", status: "active", health: "on track", progress: 80, due: "2027-01-15",
+      lastUpdate: { date: "2026-12-01", author: "Jamie Owner", text: "Homepage and services pages approved." },
+      tasksByTeam: [{ team: "Creative", open: 3, overdue: 0 }, { team: "Technology", open: 5, overdue: 0 }] },
+    { name: "Fall paid campaign", status: "active", health: "at risk", progress: 50, due: "2026-12-20",
+      lastUpdate: { date: "2026-12-02", author: "Alex Planner", text: "Launch moved to next week at the client's request." },
+      tasksByTeam: [{ team: "Creative", open: 4, overdue: 2 }, { team: "Marketing", open: 3, overdue: 0 }] },
+    { name: "Intake form to CRM", status: "active", health: "on track", progress: 20, due: "2027-01-31",
+      lastUpdate: { date: "2026-11-27", author: "Sam Builder", text: "Field mapping drafted." },
+      tasksByTeam: [{ team: "Technology", open: 4, overdue: 1 }] },
+    { name: "Brand refresh", status: "on hold", health: null, progress: 0, due: null,
+      lastUpdate: { date: "2026-11-12", author: "Jamie Owner", text: "Paused until the campaign launches." },
+      tasksByTeam: [{ team: "Creative", open: 4, overdue: 0 }] }
+  ],
+  communications: [
+    { date: "2026-12-02", channel: "email", subject: "Launch date moved to next week", summary: "Client asked to push the campaign launch.", pending: 0, accepted: 0, dismissed: 0 },
+    { date: "2026-11-26", channel: "fathom", subject: "Monthly check-in", summary: "Reviewed site progress and campaign creative.", pending: 2, accepted: 3, dismissed: 1 },
+    { date: "2026-11-21", channel: "sms", subject: "Photo shoot timing", summary: "Confirmed the shoot for next week.", pending: 0, accepted: 1, dismissed: 0 },
+    { date: "2026-11-14", channel: "email", subject: "New intake form fields", summary: "Client sent the fields they need.", pending: 0, accepted: 2, dismissed: 0 },
+    { date: "2026-11-10", channel: "phone", subject: "Budget question", summary: "Asked about ad spend for December.", pending: 0, accepted: 0, dismissed: 1 },
+    { date: "2026-11-05", channel: "email", subject: "Logo files", summary: "Client shared the current logo files.", pending: 0, accepted: 1, dismissed: 0 }
+  ],
+  updates: [
+    { date: "2026-11-30", author: "Jamie Owner", text: "Client prefers email over calls for approvals." },
+    { date: "2026-11-15", author: "Alex Planner", text: "New office manager is the day-to-day contact." }
+  ],
+  // null when get_paid_media is not available or returned nothing for this client
+  paidMedia: {
+    range: { start: "2026-11-04", end: "2026-12-03" },
+    currency: "USD",
+    totalSpend: 12400,
+    meta: { spend: 4100, leads: 210, cpl: 19.52, ctr: 0.0268 },
+    google: { spend: 8300, leads: 34, cpl: 244.12, ctr: 0.0696 },
+    callrailCalls: 57,
+    matchUnconfirmed: true
+  },
+  missing: "Nothing missing."
+};
+/* ===== Nothing below needs changing. ===== */
+
+(function () {
+  const $ = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") el.className = v; else if (k === "style") el.style.cssText = v; else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid instanceof Node ? kid : String(kid));
+    return el;
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (tag, attrs, text) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    if (text != null) el.textContent = String(text);
+    return el;
+  };
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const day = d => Date.parse(d + "T00:00:00Z");
+  const fmt = (d, year = true) => {
+    if (!d) return "not recorded";
+    const x = new Date(day(d));
+    return x.getUTCDate() + " " + MON[x.getUTCMonth()] + (year ? " " + x.getUTCFullYear() : "");
+  };
+  const money = (n, cur) => n == null ? "—" : new Intl.NumberFormat("en-US", { style: "currency", currency: cur || "USD", maximumFractionDigits: n < 100 ? 2 : 0 }).format(n);
+  const num = n => n == null ? "—" : new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(n);
+  const pct = n => n == null ? "—" : (n * 100).toFixed(2) + "%";
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const healthColor = p => {
+    const h = (p.health || p.status || "").toLowerCase();
+    if (/hold|paused/.test(h)) return "var(--hold)";
+    if (/risk|behind|poor|off/.test(h)) return /off|poor/.test(h) ? "var(--bad)" : "var(--warn)";
+    if (/track|good|healthy/.test(h)) return "var(--good)";
+    return "var(--accent)";
+  };
+  const R = REPORT, app = document.getElementById("app");
+  document.title = R.client + " - client report";
+
+  // Header
+  app.append($("header", {},
+    $("div", {}, $("h1", {}, R.client),
+      $("div", { class: "sub" }, "Latest as of " + fmt(R.asOf) + " · covering " + fmt(R.period.start) + " to " + fmt(R.period.end))),
+    $("div", { class: "chips" }, (R.retainers || []).map(r => $("span", { class: "chip" }, r.name)))));
+
+  // KPI tiles
+  const c = R.counts || {};
+  const kpis = [
+    ["Active projects", c.activeProjects], ["On hold", c.onHold], ["Open tasks", c.openTasks],
+    ["Overdue tasks", c.overdueTasks, c.overdueTasks > 0 ? "bad" : ""],
+    ["Communications", c.communications], ["Waiting for review", c.reviewWaiting, c.reviewWaiting > 0 ? "warn" : ""]
+  ];
+  if (R.paidMedia) kpis.push(["Paid media spend", money(R.paidMedia.totalSpend, R.paidMedia.currency)]);
+  const grid = $("div", { class: "grid" });
+  grid.append($("div", { class: "c12 kpis" }, kpis.filter(k => k[1] != null).map(([l, v, cls]) =>
+    $("div", { class: "kpi " + (cls || "") }, $("div", { class: "v" }, v), $("div", { class: "l" }, l)))));
+
+  // At a glance + Needs attention
+  grid.append($("section", { class: "card c6" }, $("h2", {}, "At a glance"),
+    $("ul", { class: "glance" }, (R.glance || []).map(g => $("li", {}, g)))));
+  if ((R.attention || []).length) grid.append($("section", { class: "card c6" }, $("h2", {}, "Needs attention"),
+    R.attention.map(a => $("div", { class: "att" },
+      $("span", { class: "dot", style: "background:" + (a.level === "high" ? "var(--bad)" : "var(--warn)") }), $("span", {}, a.text)))));
+
+  // Projects: progress bars
+  const projects = R.projects || [];
+  if (projects.length) grid.append($("section", { class: "card c8" }, $("h2", {}, "Projects"),
+    projects.map(p => $("div", { class: "proj" },
+      $("div", { class: "n", title: p.name }, p.name),
+      $("div", { class: "bar", title: (p.progress ?? 0) + "%" }, $("span", { style: "width:" + Math.max(0, Math.min(100, p.progress || 0)) + "%;background:" + healthColor(p) })),
+      $("span", { class: "pill", style: "background:" + healthColor(p) }, p.health || p.status || "not recorded"),
+      $("div", { class: "due" }, p.due ? "due " + fmt(p.due, false) : "no due date"),
+      p.lastUpdate ? $("div", { class: "u" }, (p.progress ?? 0) + "% · " + fmt(p.lastUpdate.date) + ", " + p.lastUpdate.author + ": " + p.lastUpdate.text) : null))));
+
+  // Tasks by team: stacked bars
+  const teams = {};
+  projects.forEach(p => (p.tasksByTeam || []).forEach(t => {
+    teams[t.team] = teams[t.team] || { open: 0, overdue: 0 };
+    teams[t.team].open += t.open || 0; teams[t.team].overdue += t.overdue || 0;
+  }));
+  const teamRows = Object.entries(teams).sort((a, b) => b[1].overdue - a[1].overdue || b[1].open - a[1].open);
+  if (teamRows.length) {
+    const max = Math.max(...teamRows.map(([, t]) => t.open)), rowH = 30, W = 320, L = 90, room = W - L - 70;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${teamRows.length * rowH + 4}`, role: "img", "aria-label": "Open tasks by team" });
+    teamRows.forEach(([name, t], i) => {
+      const y = i * rowH + 6, w = room * (t.open / max), wo = room * (t.overdue / max);
+      svg.append(s("text", { x: 0, y: y + 13 }, name));
+      svg.append(s("rect", { x: L, y, width: Math.max(w, 2), height: 16, rx: 4, fill: css("--s1") }));
+      if (t.overdue) svg.append(s("rect", { x: L, y, width: wo, height: 16, rx: 4, fill: css("--bad") }));
+      svg.append(s("text", { x: L + w + 6, y: y + 13 }, t.open + (t.overdue ? " (" + t.overdue + " late)" : "")));
+    });
+    grid.append($("section", { class: "card c4" }, $("h2", {}, "Open tasks by team"), svg,
+      $("div", { class: "legend" }, $("span", {}, $("i", { style: "background:var(--s1)" }), "open"), $("span", {}, $("i", { style: "background:var(--bad)" }), "overdue"))));
+  }
+
+  // Due date timeline
+  const dated = projects.filter(p => p.due);
+  if (dated.length) {
+    const today = day(R.asOf), ends = dated.map(p => day(p.due));
+    const lo = Math.min(today, ...ends) - 7 * 864e5, hi = Math.max(today, ...ends) + 7 * 864e5;
+    const W = 1000, L = 170, rowH = 30, H = dated.length * rowH + 34, x = t => L + (W - L - 20) * (t - lo) / (hi - lo);
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Project due dates" });
+    for (let m = new Date(lo); m <= hi; m.setUTCMonth(m.getUTCMonth() + 1, 1)) {
+      const t = Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), 1);
+      if (t < lo) continue;
+      svg.append(s("line", { x1: x(t), x2: x(t), y1: 0, y2: H - 20, stroke: css("--line") }));
+      svg.append(s("text", { x: x(t) + 4, y: H - 6 }, MON[m.getUTCMonth()] + " " + m.getUTCFullYear()));
+    }
+    dated.forEach((p, i) => {
+      const y = i * rowH + 16, col = healthColor(p).replace(/var\((--[\w-]+)\)/, (_, v) => css(v));
+      svg.append(s("text", { x: 0, y: y + 4 }, p.name.length > 24 ? p.name.slice(0, 23) + "…" : p.name));
+      svg.append(s("line", { x1: x(today), x2: x(day(p.due)), y1: y, y2: y, stroke: col, "stroke-width": 6, "stroke-linecap": "round", opacity: 0.35 }));
+      svg.append(s("circle", { cx: x(day(p.due)), cy: y, r: 7, fill: col }));
+      svg.append(s("text", { x: x(day(p.due)) + 12, y: y + 4 }, fmt(p.due, false)));
+    });
+    svg.append(s("line", { x1: x(today), x2: x(today), y1: 0, y2: H - 20, stroke: css("--accent"), "stroke-dasharray": "4 4", "stroke-width": 2 }));
+    svg.append(s("text", { x: x(today) + 4, y: 10, style: "fill:" + css("--accent") }, "today"));
+    grid.append($("section", { class: "card c12" }, $("h2", {}, "Due dates"), svg));
+  }
+
+  // Communications by week, stacked by channel
+  const comms = (R.communications || []).slice().sort((a, b) => day(b.date) - day(a.date));
+  if (comms.length) {
+    const channels = ["email", "fathom", "sms", "phone", "note"], colors = ["--s1", "--s2", "--s3", "--s4", "--s5"];
+    const start = day(R.period.start), end = day(R.period.end), weeks = Math.max(1, Math.ceil((end - start + 864e5) / (7 * 864e5)));
+    const buckets = Array.from({ length: weeks }, () => ({}));
+    comms.forEach(m => { const w = Math.floor((day(m.date) - start) / (7 * 864e5)); if (w >= 0 && w < weeks) buckets[w][m.channel] = (buckets[w][m.channel] || 0) + 1; });
+    const max = Math.max(1, ...buckets.map(b => Object.values(b).reduce((a, n) => a + n, 0)));
+    const W = 320, H = 150, bw = (W - 20) / weeks;
+    const svg = s("svg", { viewBox: `0 0 ${W} ${H + 18}`, role: "img", "aria-label": "Communications per week by channel" });
+    svg.append(s("line", { x1: 0, x2: W, y1: H, y2: H, stroke: css("--line") }));
+    buckets.forEach((b, i) => {
+      let y = H;
+      channels.forEach((ch, k) => {
+        const n = b[ch] || 0; if (!n) return;
+        const h = (H - 10) * n / max; y -= h;
+        svg.append(s("rect", { x: 10 + i * bw + bw * 0.2, y, width: bw * 0.6, height: h, rx: 3, fill: css(colors[k]) }));
+      });
+      svg.append(s("text", { x: 10 + i * bw + bw / 2, y: H + 14, "text-anchor": "middle" }, fmt(new Date(start + i * 7 * 864e5).toISOString().slice(0, 10), false)));
+    });
+    const used = channels.filter(ch => comms.some(m => m.channel === ch));
+    grid.append($("section", { class: "card c4" }, $("h2", {}, "Communications per week"), svg,
+      $("div", { class: "legend" }, used.map(ch => $("span", {}, $("i", { style: "background:var(" + colors[channels.indexOf(ch)] + ")" }), ch)))));
+
+    // Suggestions: one stacked bar, shown above the communications table
+    const sum = k => comms.reduce((a, m) => a + (m[k] || 0), 0);
+    const pend = sum("pending"), acc = sum("accepted"), dis = sum("dismissed"), tot = pend + acc + dis;
+    const sugg = tot ? $("div", { style: "margin-bottom:14px" },
+      $("div", { class: "bar", style: "height:14px;display:flex" },
+        [[acc, "--good"], [pend, "--warn"], [dis, "--hold"]].filter(([n]) => n).map(([n, v]) => $("span", { style: "border-radius:0;width:" + (100 * n / tot) + "%;background:var(" + v + ")" }))),
+      $("div", { class: "legend" }, $("span", {}, "Suggested tasks:"),
+        $("span", {}, $("i", { style: "background:var(--good)" }), acc + " accepted"),
+        $("span", {}, $("i", { style: "background:var(--warn)" }), pend + " pending"),
+        $("span", {}, $("i", { style: "background:var(--hold)" }), dis + " dismissed"))) : null;
+
+    grid.append($("section", { class: "card c8" }, $("h2", {}, "Recent communications"), sugg,
+      $("table", {}, $("thead", {}, $("tr", {}, ["Date", "Channel", "Subject", "Summary", "Pending · accepted · dismissed"].map(h => $("th", {}, h)))),
+        $("tbody", {}, comms.map(m => $("tr", {},
+          $("td", { style: "white-space:nowrap" }, fmt(m.date, false)), $("td", {}, m.channel), $("td", {}, m.subject), $("td", {}, m.summary),
+          $("td", { class: "num" }, (m.pending || m.accepted || m.dismissed) ? m.pending + " · " + m.accepted + " · " + m.dismissed : "—")))))));
+  }
+
+  // Paid media
+  const pm = R.paidMedia;
+  if (pm) {
+    const parts = [["Meta", pm.meta, "--meta"], ["Google", pm.google, "--google"]].filter(p => p[1]);
+    const total = parts.reduce((a, p) => a + (p[1].spend || 0), 0) || 1;
+    const svg = s("svg", { viewBox: "0 0 170 170", role: "img", "aria-label": "Spend by platform" });
+    let a0 = -Math.PI / 2;
+    parts.forEach(([, d, v]) => {
+      const a1 = a0 + 2 * Math.PI * (d.spend || 0) / total, big = a1 - a0 > Math.PI ? 1 : 0, r = 70, cx = 85, cy = 85;
+      const path = parts.length === 1
+        ? `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`
+        : `M ${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)} A ${r} ${r} 0 ${big} 1 ${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)}`;
+      svg.append(s("path", { d: path, fill: "none", stroke: css(v), "stroke-width": 26 }));
+      a0 = a1;
+    });
+    svg.append(s("text", { x: 85, y: 82, "text-anchor": "middle", style: "font-size:18px;font-weight:650;fill:" + css("--ink") }, money(pm.totalSpend, pm.currency)));
+    svg.append(s("text", { x: 85, y: 100, "text-anchor": "middle" }, "total spend"));
+    grid.append($("section", { class: "card c12" },
+      $("h2", {}, "Paid media · " + fmt(pm.range.start, false) + " to " + fmt(pm.range.end)),
+      $("div", { class: "pm" }, svg,
+        $("div", {},
+          $("table", {}, $("thead", {}, $("tr", {}, ["Platform", "Spend", "Leads", "CPL", "CTR"].map((h, i) => $("th", { class: i ? "num" : "" }, h)))),
+            $("tbody", {}, parts.map(([n, d, v]) => $("tr", {},
+              $("td", {}, $("i", { style: "display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(" + v + ")" }), n),
+              $("td", { class: "num" }, money(d.spend, pm.currency)), $("td", { class: "num" }, num(d.leads)),
+              $("td", { class: "num" }, money(d.cpl, pm.currency)), $("td", { class: "num" }, pct(d.ctr)))))),
+          $("div", { class: "legend" },
+            pm.callrailCalls != null ? $("span", {}, pm.callrailCalls + " CallRail calls (not counted as leads)") : null,
+            pm.matchUnconfirmed ? $("span", { class: "flag" }, "Match unconfirmed: an account is linked with less than high confidence") : null)))));
+  }
+
+  // Client updates + retainers
+  if ((R.updates || []).length) grid.append($("section", { class: "card c6" }, $("h2", {}, "Client updates"),
+    $("div", { class: "tl" }, R.updates.map(u => $("div", {}, $("b", {}, u.text), $("small", {}, fmt(u.date) + " · " + u.author))))));
+  if ((R.retainers || []).length) grid.append($("section", { class: "card c6" }, $("h2", {}, "Retainers"),
+    R.retainers.map(r => $("div", { class: "att" }, $("span", { class: "dot", style: "background:var(--accent)" }),
+      $("span", {}, $("b", {}, r.name), $("br"), $("span", { class: "sub" }, (r.projects || []).join(" · ") || "no projects"))))));
+
+  app.append(grid);
+  app.append($("footer", {}, "Built from Command Deck on " + fmt(R.asOf) + ". " + (R.missing || "")));
+})();
+</script>
+</body>
+</html>

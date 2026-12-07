@@ -91,9 +91,26 @@ update since.
 Always write **actual dates** ("3 Dec 2026"), never "yesterday" or "last week": the
 report may be read days later.
 
-## 4. Write the report
+## 4. Two forms: a short written reply and an HTML page
 
-Show it in your reply, in this order. Leave out a section that has nothing in it,
+Every report comes in two forms, built from the same data:
+
+1. **The HTML page**, where the detail lives: charts and diagrams instead of
+   paragraphs. Build it from `reference/client-report.html` (see "The HTML
+   page" below) and show it as an **artifact in the conversation**, so it opens
+   beside the reply.
+2. **The written reply**, kept short so it reads in a few seconds: the header
+   line, the snapshot diagram, **At a glance** and **Needs attention**, then one
+   line pointing to the page for projects, communications, paid media, client
+   updates and retainers. Do not repeat the page's tables in the reply.
+
+**If you cannot make an artifact** (some clients cannot show one), skip the page
+and write the full report below in the reply instead, so nothing is lost.
+
+## 5. Write the report
+
+The full written report, in this order. With an HTML page, the reply keeps only
+the parts named above. Without one, show all of it. Leave out a section that has nothing in it,
 rather than printing an empty heading, but always keep **At a glance**.
 
 ```
@@ -199,8 +216,31 @@ Writing rules:
 - **Say what is missing** at the end, in one line: a call that failed, projects
   left out because there were more than ten, or data that was not available.
 
-Do not save the report to a file. It can contain client details, so it stays in
-the reply.
+### The HTML page
+
+`reference/client-report.html` is a finished template. It draws everything,
+the tiles, progress bars, due date timeline, tasks by team, communications per
+week, suggestion split, paid media donut and the timelines, from one `REPORT`
+object at the top of its script.
+
+- **Fill in `REPORT` and change nothing else.** Same fields, same date format
+  (`YYYY-MM-DD`), with what the tools returned. The layout, colours and charts
+  must look the same for every client, so do not restyle it, add sections or
+  pull in libraries. The sample values in it are invented: replace every one.
+- **`null` for anything missing,** never a guess. Set `paidMedia` to `null`
+  when `get_paid_media` is not available or returned nothing; the page then
+  leaves that part out on its own.
+- `glance` and `attention` are the same bullets as the written reply, word for
+  word. `missing` is the closing line about what is missing.
+- Text from communications and updates goes in as plain strings. The template
+  writes it as text, never as HTML, so a subject line cannot change the page.
+  Keep that: do not switch it to `innerHTML`.
+- Keep patient details out of the page exactly as out of the reply.
+
+**Where the report goes.** Only into this conversation: the reply and its
+artifact. Do not save it to a local file, publish it, share it or send it
+anywhere. It holds client details. If the user wants to share it, they can do
+that themselves from the artifact.
 
 ## More than one client
 
