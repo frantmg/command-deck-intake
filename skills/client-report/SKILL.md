@@ -108,8 +108,11 @@ Take the **newest communication** in the response:
 Every report comes in two forms, built from the same data:
 
 1. **The HTML page**, where the detail lives, as charts and diagrams rather than
-   paragraphs. Build it from `reference/client-report.html` and show it as an
-   **artifact in the conversation**, so it opens beside the reply.
+   paragraphs. Build it from `reference/client-report.html` and **show it inline,
+   inside the reply**, so the user sees it without clicking anything. Do not make
+   it a separate artifact or file that has to be opened. Inline space is
+   limited, so keep the most important part (tiles, last contact, needs
+   attention, project bars, paid media) at the top.
 2. **The written reply**, short enough to read in a few seconds:
 
 ```
@@ -138,7 +141,12 @@ Do not repeat the page's tables in the reply, and do not draw a text diagram.
 count, even when Command Deck holds nothing else for the client. Skip it only
 when every source came back empty, and then say so in one line.
 
-**If you cannot make an artifact** (some clients cannot show one), write the
+**A full or shareable version, only when asked.** If the user asks for "the full
+report", something to share or forward, or to open it full screen, make the same
+page as an artifact instead of inline.
+
+**If you cannot show HTML inline**, make it an artifact instead. **If you cannot
+make an artifact either** (some clients can do neither), write the
 same reply and then add, in plain markdown: a projects table (project, status,
 health, progress, due, last update), a paid media table when there are figures,
 a recent communications table (date, channel, subject, one-line summary), client
@@ -223,10 +231,10 @@ What stays the same, whatever the structure:
   "[object HTMLDivElement]".
 - Keep patient details out of the page exactly as out of the reply.
 
-**Where the report goes.** Only into this conversation: the reply and its
-artifact. Do not save it to a local file, publish it, share it or send it
-anywhere. It holds client details. If the user wants to share it, they can do
-that themselves from the artifact.
+**Where the report goes.** Only into this conversation: the reply, its inline
+page, or an artifact when the user asked for one. Do not save it to a local
+file, publish it, share it or send it anywhere. It holds client details. If the
+user wants to share it, they can do that themselves from the artifact.
 
 ## More than one client
 
